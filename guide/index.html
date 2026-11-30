@@ -18,7 +18,7 @@ article li + li { margin-top: .45rem; }
 article ol, article ul { padding-inline-start: 1.4rem; }
 article h3 { margin-block: 1rem .4rem; }
 article a, .guide-intro p a { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; overflow-wrap: anywhere; }
-article pre { padding: .9rem; border: 1px solid var(--line); border-radius: .5rem; background: #10121a; white-space: pre-wrap; overflow-wrap: anywhere; }
+article pre { padding: .9rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--page-bg); white-space: pre-wrap; overflow-wrap: anywhere; }
 .links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 @media (max-width: 48rem) { .chapters { grid-template-columns: 1fr; } }
 </style>
@@ -28,10 +28,12 @@ article pre { padding: .9rem; border: 1px solid var(--line); border-radius: .5re
   <script defer src='../pwa.js'></script>
 </head>
 <body>
-<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+<a class="skip" href="#main"><span data-guide-en="Skip to content">ข้ามไปยังเนื้อหา</span></a>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="../index.html"><span class="mark" aria-hidden="true">อ</span> อัรฟาน มะเระ</a>
-<nav aria-label="เมนูหลัก"><a href="../index.html#about">การศึกษา</a><a href="../index.html#contact">ติดต่อ</a><a href="./index.html" aria-current="page">คู่มือ</a></nav>
+<a class="brand" href="../index.html"><span class="mark" aria-hidden="true">อ</span> <span data-guide-en="Arfan Mareh">อัรฟาน มะเระ</span></a>
+<nav aria-label="เมนูหลัก"><a href="../index.html#about"><span data-guide-en="Education">การศึกษา</span></a><a href="../index.html#contact"><span data-guide-en="Contact">ติดต่อ</span></a><a href="./index.html" aria-current="page"><span data-guide-en="Guide">คู่มือ</span></a><button type="button" class="button theme-toggle" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true">☾</span> <span data-guide-en="Light mode">โหมดสว่าง</span></button>
+<button type="button" id="language-toggle" class="button theme-toggle" aria-label="Switch to English" hidden>EN</button>
+</nav>
 </div></header>
 <main class="wrap" id="main">
 <div class="guide-intro">
@@ -134,6 +136,134 @@ article pre { padding: .9rem; border: 1px solid var(--line); border-radius: .5re
 <p>ทั้ง 10 สกิลใช้โครงสร้างเดียวกัน ชุดนี้เป็นสกิลที่ผู้จัดทำสร้างขึ้นสำหรับงานวิศวกรรมซอฟต์แวร์ ส่วนสกิลความปลอดภัยอ้างอิงหัวข้อของ OWASP</p>
 <div class="links"><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/index.html">หน้า AI Hub ต้นฉบับ</a><a href="https://aihub.skru.ac.th/it3/skills.html#group-1">รายการสกิลของ AI Hub</a></div></section>
 </article></div></main>
-<footer><div class="wrap"><a href="../index.html">กลับหน้าโปรไฟล์</a></div></footer>
+<footer><div class="wrap"><a href="../index.html"><span data-guide-en="Back to profile">กลับหน้าโปรไฟล์</span></a></div></footer>
+<template id="guide-en">
+<div class="guide-intro">
+<h1>Software Engineering Skills Guide</h1>
+<p>Ten skills for using AI throughout software delivery, from requirements to release. This guide draws on <a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/index.html">the AI Hub at Songkhla Rajabhat University</a> and uses Ang’s portfolio as a running example.</p>
+<div class="actions"><a class="button primary" href="#install">Installation <span class="button-icon" aria-hidden="true">↓</span></a><a class="button" href="https://github.com/seree999-dot/software-engineering-skills">Source repository <span class="button-icon" aria-hidden="true">↗</span></a><a class="button" href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/software-engineering-skills.zip">Download the source ZIP <span class="button-icon" aria-hidden="true">↓</span></a></div>
+</div>
+<div class="chapters">
+<nav class="panel contents" aria-label="Contents"><h2>Contents</h2><ul>
+<li><a href="#workflow">Workflow overview</a></li><li><a href="#install">Installation</a></li><li><a href="#master">Master Prompt</a></li>
+<li><a href="#skill-01">01 Requirements Engineering</a></li>
+<li><a href="#skill-02">02 System Design</a></li>
+<li><a href="#skill-03">03 Software Architecture</a></li>
+<li><a href="#skill-04">04 Database Design</a></li>
+<li><a href="#skill-05">05 API Design</a></li>
+<li><a href="#skill-06">06 Code Quality</a></li>
+<li><a href="#skill-07">07 Testing &amp; QA</a></li>
+<li><a href="#skill-08">08 Debugging &amp; Refactoring</a></li>
+<li><a href="#skill-09">09 OWASP Security</a></li>
+<li><a href="#skill-10">10 DevOps &amp; CI/CD</a></li>
+<li><a href="#team">For students and teams</a></li><li><a href="#files">File structure</a></li>
+</ul></nav>
+<article aria-label="Guide content">
+<section class="panel" id="workflow"><h2>Workflow overview</h2>
+<p>Start with Requirements → System Design → Architecture → Database → API then continue with Code Quality → Testing → Debugging → Security → CI/CD</p>
+<p>The public portfolio is static. Skills 04 and 05 become relevant when adding persistent storage or an API, as in the local project manager.</p></section>
+<section class="panel" id="install"><h2>Install the skills pack</h2>
+<h3>Skills CLI</h3><pre><code>npx skills add seree999-dot/software-engineering-skills</code></pre>
+<h3>Git clone</h3><p>Run from the project directory when <code>.agents/skills</code> is empty.</p><pre><code>git clone https://github.com/seree999-dot/software-engineering-skills.git .agents/skills</code></pre>
+<h3>ZIP and installer scripts</h3><p>Extract the ZIP and copy the ten skill directories to <code>.agents/skills/</code> in your project. Alternatively, run a script from the extracted directory and replace the sample path with your own.</p>
+<h4>Windows PowerShell</h4><pre><code>.\install.ps1 -ProjectPath "C:\path\to\your-project"</code></pre>
+<h4>macOS / Linux</h4><pre><code>chmod +x install.sh
+./install.sh /path/to/your-project</code></pre>
+<p><a href="https://github.com/seree999-dot/software-engineering-skills/blob/main/INSTALL.md">Installation notes from the authors</a></p></section>
+<section class="panel" id="master"><h2>Master prompt for the skills pack</h2>
+<pre><code>Use the skills pack for this portfolio. Start with 01–03 to agree on scope and design. Use 04–05 where a database or API is needed.
+Use 06–07 to review and test, and 08 for bugs or technical debt. Run a defensive security review with 09 and plan deployment and rollback with 10.
+Build on earlier evidence. Record assumptions, risks and trade-offs, and map testing to acceptance criteria.
+End each stage with deliverables, decisions, risks, open questions, and next steps.</code></pre>
+<p><a href="https://github.com/seree999-dot/software-engineering-skills/blob/main/MASTER-PROMPT-TH.md">Read the original master prompt</a></p></section>
+<section class="panel" id="skill-01">
+<h2>01 · Requirements Engineering</h2><p>Define the problem, audience, scope, and functional and quality requirements. Write user stories or use cases with testable acceptance criteria.</p>
+<h3>Example project prompt</h3><pre><code>Use 01-requirements-engineering to identify what the portfolio and guide must do. Define the scope and how to check each page and menu link.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/01-requirements-engineering">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/01-requirements-engineering/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/01-requirements-engineering/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/01-requirements-engineering/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-02">
+<h2>02 · System Design</h2><p>Map the system context, components, data flows, external dependencies, and constraints such as performance and scalability.</p>
+<h3>Example project prompt</h3><pre><code>Use 02-system-design to map the portfolio page, /guide/, the shared stylesheet, and the path from the browser to GitHub Pages.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/02-system-design">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/02-system-design/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/02-system-design/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/02-system-design/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-03">
+<h2>03 · Software Architecture</h2><p>Define module boundaries and layers, apply SOLID where it helps, and record the reasoning and trade-offs in an architecture decision record.</p>
+<h3>Example project prompt</h3><pre><code>Use 03-software-architecture to compare static HTML with a framework and explain which fits this portfolio.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/03-software-architecture">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/03-software-architecture/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/03-software-architecture/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/03-software-architecture/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-04">
+<h2>04 · Database Design</h2><p>Define entities and relationships. Plan the ER diagram, schema, keys, constraints, indexes, and transaction boundaries.</p>
+<h3>Example project prompt</h3><pre><code>Use 04-database-design to model portfolio projects and optional categories. Specify keys and duplicate handling.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/04-database-design">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/04-database-design/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/04-database-design/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/04-database-design/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-05">
+<h2>05 · API Design</h2><p>Define HTTP resources, request and response formats, input validation, error formats, and versioning.</p>
+<h3>Example project prompt</h3><pre><code>Use 05-api-design to draft endpoints for listing and viewing projects, including the applicable error responses.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/05-api-design">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/05-api-design/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/05-api-design/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/05-api-design/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-06">
+<h2>06 · Code Quality</h2><p>Review correctness, readability, duplication, separation of responsibilities, and long-term maintainability.</p>
+<h3>Example project prompt</h3><pre><code>Use 06-code-quality to review the portfolio and guide HTML and CSS. Suggest ways to reduce duplication while preserving the layout.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/06-code-quality">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/06-code-quality/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/06-code-quality/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/06-code-quality/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-07">
+<h2>07 · Testing &amp; QA</h2><p>Map acceptance criteria to test cases. Choose unit, integration, API, end-to-end, and regression coverage by risk, then set release criteria.</p>
+<h3>Example project prompt</h3><pre><code>Use 07-testing-qa to check the Guide menu, contents, return link, and small-screen layout. Report what was verified and what still needs checking.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/07-testing-qa">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/07-testing-qa/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/07-testing-qa/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/07-testing-qa/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-08">
+<h2>08 · Debugging &amp; Refactoring</h2><p>Record the symptoms and evidence, test hypotheses, and make the smallest correction. Confirm existing behavior after refactoring.</p>
+<h3>Example project prompt</h3><pre><code>Use 08-debugging-refactoring to diagnose a broken /guide/ page. Check paths and files on the deployment branch, then verify the fix.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/08-debugging-refactoring">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/08-debugging-refactoring/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/08-debugging-refactoring/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/08-debugging-refactoring/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-09">
+<h2>09 · OWASP Security</h2><p>Review authentication, authorization, validation, secrets, dependencies, and configuration before release.</p>
+<h3>Example project prompt</h3><pre><code>Use 09-owasp-security for a defensive review of public files. Flag accidentally included secrets or personal information and explain how to remove them.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/09-owasp-security">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/09-owasp-security/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/09-owasp-security/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/09-owasp-security/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-10">
+<h2>10 · DevOps &amp; CI/CD</h2><p>Plan build, test, and deployment steps, environment configuration, containers where needed, monitoring, and rollback.</p>
+<h3>Example project prompt</h3><pre><code>Use 10-devops-cicd to plan deployment from main to GitHub Pages, verify the release in Actions, and document how to revert a broken update.</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/10-devops-cicd">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/10-devops-cicd/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/10-devops-cicd/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/10-devops-cicd/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="team"><h2>For students and teams</h2>
+<h3>Before coding</h3><p>Review the scope with 01, agree on a design with 02–03, and use 04–05 for the data model and API contract where needed.</p>
+<h3>During development and before release</h3><p>Review and test with 06–07, troubleshoot with 08, and review security with 09. Use 10 to define release criteria and a rollback plan. Keep the verification results available for teammates.</p>
+<p>For Ang’s portfolio, open <code>index.html</code> locally and test the Guide link and mobile layout. Upload the relevant files to <code>main</code> check the result in Actions, then visit <code>arfanmareh.github.io/guide/</code></p></section>
+<section class="panel" id="files"><h2>Files in each skill</h2>
+<ul><li><code>SKILL.md</code> describes the scope, workflow, and expected output.</li><li><code>PROMPTS-TH.md</code> contains Thai prompts to help you get started.</li><li><code>CHECKLIST.md</code> provides checks before handoff.</li></ul>
+<p>All ten skills follow the same structure. This community pack covers software engineering workflows, and its security skill draws on OWASP topics.</p>
+<div class="links"><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/index.html">Original AI Hub guide</a><a href="https://aihub.skru.ac.th/it3/skills.html#group-1">AI Hub skills directory</a></div></section>
+</article></div></template>
+<script>
+{
+  const button = document.querySelector("#language-toggle");
+  const content = document.querySelector("#main");
+  const thai = content.innerHTML;
+  const english = document.querySelector("#guide-en").innerHTML;
+  const thaiTitle = document.title;
+  const labels = Array.from(document.querySelectorAll("[data-guide-en]"), node => [node, node.textContent]);
+  function setLanguage(language) {
+    const useEnglish = language === "en";
+    document.documentElement.lang = language;
+    document.title = useEnglish ? "Software Engineering Skills Guide | Arfan Mareh" : thaiTitle;
+    content.innerHTML = useEnglish ? english : thai;
+    for (const [node, original] of labels) node.textContent = useEnglish ? node.dataset.guideEn : original;
+    document.querySelector(".site-header nav").setAttribute("aria-label", useEnglish ? "Main navigation" : "เมนูหลัก");
+    button.textContent = useEnglish ? "TH" : "EN";
+    button.setAttribute("aria-label", useEnglish ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English");
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+  let language = "th";
+  try { if (localStorage.getItem("portfolio-language") === "en") language = "en"; } catch {}
+  if (language === "en") setLanguage(language);
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    language = language === "en" ? "th" : "en";
+    setLanguage(language);
+    try { localStorage.setItem("portfolio-language", language); } catch {}
+  });
+}
+</script>
 </body>
 </html>
