@@ -1,4 +1,4 @@
-const CACHE = "arfan-portfolio-v9";
+const CACHE = "arfan-portfolio-v10";
 const scope = new URL(self.registration.scope);
 const paths = ["./", "index.html", "guide/", "guide/index.html", "style.css", "manifest.webmanifest",
   "pwa.js", "images/profile.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable.png", "icons/apple-touch-icon.png"];
@@ -23,7 +23,7 @@ self.addEventListener("fetch", event => {
   if (event.request.mode === "navigate") url.search = "";
   if (!assets.has(url.href)) return;
 
-  event.respondWith(fetch(event.request).catch(async () => {
+  event.respondWith(fetch(event.request, { cache: "no-cache" }).catch(async () => {
     const cache = await caches.open(CACHE);
     return (await cache.match(url.href)) ?? Response.error();
   }));
