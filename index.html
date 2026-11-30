@@ -3,47 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="โปรไฟล์ของอัรฟาน มะเระ (อัง)">
+  <meta name="description" content="โปรไฟล์ของอัรฟาน มะเระ (อัง) นักศึกษาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏยะลา">
   <title>อัรฟาน มะเระ | โปรไฟล์</title>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       font-family: "Leelawadee UI", Tahoma, system-ui, sans-serif;
-      color: #171717;
-      background: #fff;
+      background: #10121a;
+      color: #f5f4fb;
+      --muted: #b8b8cb;
+      --accent: #c5bbff;
+      --line: #34364a;
     }
     * { box-sizing: border-box; }
     body { margin: 0; line-height: 1.65; }
-    .wrap { width: min(64rem, 100% - clamp(2rem, 8vw, 6rem)); margin-inline: auto; }
-    header { padding-block: 1.25rem; border-bottom: 1px solid #dedede; }
-    header p, .contact p { margin: 0; }
-    .hero { padding-block: clamp(4rem, 13vw, 10rem); }
-    h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: 1.2; overflow-wrap: anywhere; }
-    .nickname { margin: .85rem 0 0; color: #525252; font-size: clamp(1.1rem, 3vw, 1.5rem); }
-    .intro { max-width: 42rem; margin: 1.5rem 0 0; font-size: 1.125rem; }
-    .contact { background: #f6f6f6; padding-block: clamp(2rem, 6vw, 4rem); }
-    .contact .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: .5rem 2rem; align-items: baseline; }
-    h2 { margin: 0; font-size: 1.25rem; }
-    a { color: inherit; overflow-wrap: anywhere; text-underline-offset: .24em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    @media (max-width: 36rem) { .contact .wrap { grid-template-columns: 1fr; } }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(70rem, 100% - 2rem); margin-inline: auto; }
+    .skip { position: absolute; top: -6rem; left: 1rem; background: #222537; padding: .6rem 1rem; z-index: 2; }
+    .skip:focus { top: 1rem; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .bar, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+    .bar { justify-content: space-between; min-height: 4.4rem; padding-block: .45rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; }
+    .mark { display: grid; place-items: center; width: 2rem; aspect-ratio: 1; border: 1px solid #666080; border-radius: .45rem; color: var(--accent); }
+    nav a { display: block; padding-block: .6rem; color: var(--muted); }
+    nav a:hover, footer a:hover { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(3rem, 9vw, 7rem); }
+    .greeting { color: var(--accent); font-weight: 700; }
+    h1 { margin-block: .45rem .85rem; font-size: clamp(2.65rem, 6.8vw, 5.4rem); line-height: 1.16; overflow-wrap: anywhere; }
+    .intro { max-width: 30rem; color: var(--muted); font-size: clamp(1.05rem, 2.4vw, 1.25rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.55rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: .55rem; font-weight: 700; }
+    .button:hover { border-color: var(--accent); }
+    .primary { background: var(--accent); border-color: var(--accent); color: #171326; }
+    .primary:hover { background: #ddd6ff; }
+    .profile-art { display: grid; min-height: clamp(14rem, 34vw, 25rem); place-items: center; overflow: hidden; isolation: isolate; position: relative; border: 1px solid #50486d; border-radius: 1.25rem; background: radial-gradient(ellipse at 67% 22%, #554879, transparent 68%), #22243a; }
+    .profile-art::before { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 1.2rem, #ffffff18 1.2rem calc(1.2rem + 1px)); }
+    .profile-art span { display: grid; place-items: center; width: 64%; aspect-ratio: 1; border: 1px solid #b0a0e3; border-radius: 50%; background: #211b36; color: #e6dfff; font-weight: 700; font-size: clamp(3rem, 8vw, 7rem); }
+    .details { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1rem; }
+    .panel { min-width: 0; padding: clamp(1.25rem, 3.8vw, 2.15rem); background: #191c29; border: 1px solid var(--line); border-radius: .95rem; }
+    h2 { font-size: clamp(1.35rem, 3.5vw, 1.75rem); margin-bottom: .65rem; }
+    .panel p { color: var(--muted); }
+    .panel p + p { margin-top: .65rem; }
+    .contact a { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; overflow-wrap: anywhere; }
+    footer { margin-top: clamp(2rem, 7vw, 5rem); padding-block: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); }
+    @media (max-width: 42rem) {
+      .hero, .details { grid-template-columns: 1fr; }
+      .profile-art span { width: min(55%, 11rem); }
+    }
   </style>
 </head>
-<body>
-  <header class="wrap"><p>โปรไฟล์</p></header>
-  <main>
-    <section class="hero wrap" aria-labelledby="name">
-      <h1 id="name">อัรฟาน มะเระ</h1>
-      <p class="nickname">อัง</p>
-      <p class="intro">สวัสดีครับ ผมชื่ออัรฟาน มะเระ เรียกผมว่าอังได้ครับ ตอนนี้ผมเรียนหลักสูตรวิทยาศาสตรบัณฑิต สาขาเทคโนโลยีสารสนเทศ คณะวิทยาศาสตร์เทคโนโลยีและการเกษตร มหาวิทยาลัยราชภัฏยะลา ผมสนใจงานพัฒนาระบบและอยากเป็นนักพัฒนาระบบในอนาคตครับ</p>
-    </section>
-    <!-- เพิ่มทักษะและผลงานเมื่อมีข้อมูล -->
-    <section class="contact" aria-labelledby="contact-heading">
-      <div class="wrap">
-        <h2 id="contact-heading">ติดต่อ</h2>
-        <p><a href="mailto:arfanmareh210@gmail.com">arfanmareh210@gmail.com</a></p>
+<body id="top">
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">อ</span> อัรฟาน มะเระ</a>
+      <nav aria-label="เมนูหลัก">
+        <a href="#about">การศึกษา</a>
+        <a href="#contact">ติดต่อ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="greeting">สวัสดีครับ เรียกผมว่าอังได้ครับ</p>
+        <h1 id="name">อัรฟาน มะเระ</h1>
+        <p class="intro">ผมเป็นนักศึกษาเทคโนโลยีสารสนเทศ สนใจงานพัฒนาระบบ และอยากเป็นนักพัฒนาระบบในอนาคตครับ</p>
+        <div class="actions">
+          <a class="button primary" href="#about">ดูข้อมูลการศึกษา</a>
+          <a class="button" href="https://github.com/arfanmareh">GitHub <span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
       </div>
+      <div class="profile-art" aria-hidden="true"><span>อัง</span></div>
     </section>
+    <div class="details">
+      <section class="panel" id="about">
+        <h2>การศึกษา</h2>
+        <p>มหาวิทยาลัยราชภัฏยะลา</p>
+        <p>หลักสูตรวิทยาศาสตรบัณฑิต สาขาเทคโนโลยีสารสนเทศ<br>คณะวิทยาศาสตร์เทคโนโลยีและการเกษตร</p>
+      </section>
+      <section class="panel contact" id="contact">
+        <h2>ติดต่อ</h2>
+        <p><a href="mailto:arfanmareh210@gmail.com">arfanmareh210@gmail.com</a></p>
+      </section>
+    </div>
   </main>
+  <footer><div class="wrap"><a href="#top">กลับขึ้นด้านบน ↑</a></div></footer>
 </body>
 </html>
