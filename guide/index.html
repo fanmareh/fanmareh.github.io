@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="คู่มือภาษาไทยสำหรับใช้ 10 สกิลวิศวกรรมซอฟต์แวร์กับโปรเจกต์เว็บ">
+<title>คู่มือ Software Engineering Skills | อัรฟาน มะเระ</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide-intro { padding-block: clamp(2.5rem,8vw,5rem) 2rem; }
+.guide-intro h1 { font-size: clamp(2rem,6vw,3.6rem); }
+.guide-intro p { color: var(--muted); max-width: 48rem; }
+.chapters { display: grid; grid-template-columns: minmax(0,15rem) minmax(0,1fr); align-items: start; gap: clamp(1rem,4vw,2.5rem); }
+.contents { display: block; } .contents ul { margin: 0; list-style: none; padding: 0; }
+.contents a { padding: .26rem 0; }
+article { display: grid; gap: 1rem; }
+article li + li { margin-top: .45rem; }
+article ol, article ul { padding-inline-start: 1.4rem; }
+article h3 { margin-block: 1rem .4rem; }
+article a, .guide-intro p a { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; overflow-wrap: anywhere; }
+article pre { padding: .9rem; border: 1px solid var(--line); border-radius: .5rem; background: #10121a; white-space: pre-wrap; overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+@media (max-width: 48rem) { .chapters { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="../index.html"><span class="mark" aria-hidden="true">อ</span> อัรฟาน มะเระ</a>
+<nav aria-label="เมนูหลัก"><a href="../index.html#about">การศึกษา</a><a href="../index.html#contact">ติดต่อ</a><a href="./index.html" aria-current="page">คู่มือ</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="guide-intro">
+<h1>คู่มือ Software Engineering Skills</h1>
+<p>10 สกิลสำหรับให้ AI ช่วยทำงานตั้งแต่เก็บความต้องการจนถึงเผยแพร่ระบบ คู่มือฉบับนี้เรียบเรียงจาก <a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/index.html">AI Hub มหาวิทยาลัยราชภัฏสงขลา</a> โดยใช้เว็บโปรไฟล์ของอังเป็นตัวอย่าง</p>
+<div class="actions"><a class="button primary" href="#install">วิธีติดตั้ง</a><a class="button" href="https://github.com/seree999-dot/software-engineering-skills">GitHub ต้นฉบับ</a><a class="button" href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/software-engineering-skills.zip">ดาวน์โหลด ZIP ต้นฉบับ</a></div>
+</div>
+<div class="chapters">
+<nav class="panel contents" aria-label="สารบัญ"><h2>สารบัญ</h2><ul>
+<li><a href="#workflow">ภาพรวมการทำงาน</a></li><li><a href="#install">วิธีติดตั้ง</a></li><li><a href="#master">Master Prompt</a></li>
+<li><a href="#skill-01">01 Requirements Engineering</a></li>
+<li><a href="#skill-02">02 System Design</a></li>
+<li><a href="#skill-03">03 Software Architecture</a></li>
+<li><a href="#skill-04">04 Database Design</a></li>
+<li><a href="#skill-05">05 API Design</a></li>
+<li><a href="#skill-06">06 Code Quality</a></li>
+<li><a href="#skill-07">07 Testing &amp; QA</a></li>
+<li><a href="#skill-08">08 Debugging &amp; Refactoring</a></li>
+<li><a href="#skill-09">09 OWASP Security</a></li>
+<li><a href="#skill-10">10 DevOps &amp; CI/CD</a></li>
+<li><a href="#team">การใช้กับนักศึกษาและทีม</a></li><li><a href="#files">โครงสร้างไฟล์</a></li>
+</ul></nav>
+<article aria-label="เนื้อหาคู่มือ">
+<section class="panel" id="workflow"><h2>ภาพรวมการทำงาน</h2>
+<p>เริ่มจาก Requirements → System Design → Architecture → Database → API แล้วจึงตรวจ Code Quality → Testing → Debugging → Security → CI/CD</p>
+<p>เว็บโปรไฟล์นี้เป็นเว็บสแตติก จึงใช้สกิล 04 และ 05 เป็นตัวอย่างเมื่อมีแผนเพิ่มระบบจัดเก็บข้อมูลหรือ API ในอนาคต</p></section>
+<section class="panel" id="install"><h2>วิธีติดตั้งชุดสกิล</h2>
+<h3>Skills CLI</h3><pre><code>npx skills add seree999-dot/software-engineering-skills</code></pre>
+<h3>Git clone</h3><p>รันจากโฟลเดอร์โปรเจกต์เมื่อปลายทาง <code>.agents/skills</code> ยังว่าง</p><pre><code>git clone https://github.com/seree999-dot/software-engineering-skills.git .agents/skills</code></pre>
+<h3>ZIP และสคริปต์ติดตั้ง</h3><p>แตก ZIP แล้วคัดลอกโฟลเดอร์สกิลทั้ง 10 ไปยัง <code>.agents/skills/</code> ในโปรเจกต์ หรือเรียกสคริปต์จากโฟลเดอร์ที่แตกไฟล์ โดยแทนพาธตัวอย่างด้วยพาธของคุณ</p>
+<h4>Windows PowerShell</h4><pre><code>.\install.ps1 -ProjectPath "C:\path\to\your-project"</code></pre>
+<h4>macOS / Linux</h4><pre><code>chmod +x install.sh
+./install.sh /path/to/your-project</code></pre>
+<p><a href="https://github.com/seree999-dot/software-engineering-skills/blob/main/INSTALL.md">คู่มือติดตั้งจากผู้จัดทำ</a></p></section>
+<section class="panel" id="master"><h2>Master Prompt สำหรับทั้งชุด</h2>
+<pre><code>ใช้ชุด Software Engineering Skills กับโปรเจกต์เว็บโปรไฟล์นี้
+เริ่มจาก 01–03 เพื่อยืนยันขอบเขตและออกแบบ ใช้ 04–05 เมื่อระบบต้องมีฐานข้อมูลหรือ API
+หลังลงมือให้ใช้ 06–07 ตรวจโค้ดและทดสอบ ใช้ 08 เมื่อมีบั๊กหรือหนี้ทางเทคนิค
+ใช้ 09 ตรวจความปลอดภัยเชิงป้องกันก่อนปล่อย แล้วใช้ 10 วางแผนเผยแพร่และวิธีย้อนกลับ
+ใช้ผลจากขั้นก่อนหน้าเป็นข้อมูลตั้งต้น ระบุข้อสมมติ ความเสี่ยง และเหตุผลของทางเลือก
+จับคู่การทดสอบกับเกณฑ์ยอมรับ และขอข้อมูลเพิ่มเมื่อขอบเขตยังไม่ชัด
+เมื่อจบแต่ละขั้น สรุปสิ่งที่ส่งมอบ ข้อสรุป ความเสี่ยง คำถามค้าง และงานถัดไป</code></pre>
+<p><a href="https://github.com/seree999-dot/software-engineering-skills/blob/main/MASTER-PROMPT-TH.md">เปิด Master Prompt ต้นฉบับ</a></p></section>
+<section class="panel" id="skill-01">
+<h2>01 · Requirements Engineering</h2><p>นิยามปัญหา ผู้ใช้ ขอบเขต ข้อกำหนดด้านฟังก์ชันและคุณภาพ จากนั้นเขียน User Story หรือ Use Case พร้อมเกณฑ์ยอมรับที่ทดสอบได้</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 01-requirements-engineering ช่วยแยกความต้องการของเว็บโปรไฟล์และหน้าคู่มือ ระบุสิ่งที่อยู่ในขอบเขต พร้อมเกณฑ์ตรวจว่าเมนูและแต่ละหน้าทำงานตามที่ต้องการ</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/01-requirements-engineering">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/01-requirements-engineering/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/01-requirements-engineering/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/01-requirements-engineering/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-02">
+<h2>02 · System Design</h2><p>ทำแผนภาพบริบท แยกส่วนประกอบ อธิบายทางเดินข้อมูล ระบบภายนอก และข้อจำกัดด้านประสิทธิภาพหรือการขยายระบบ</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 02-system-design วาดโครงหน้าโปรไฟล์ หน้า /guide/ ไฟล์สไตล์ร่วม และเส้นทางจากเบราว์เซอร์ถึง GitHub Pages</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/02-system-design">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/02-system-design/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/02-system-design/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/02-system-design/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-03">
+<h2>03 · Software Architecture</h2><p>กำหนดชั้นและขอบเขตของโมดูล ใช้หลัก SOLID เมื่อเหมาะสม และบันทึกเหตุผลกับผลแลกเปลี่ยนของทางเลือกใน ADR</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 03-software-architecture เปรียบเทียบ HTML แบบสแตติกกับเฟรมเวิร์กสำหรับโปรไฟล์นี้ แล้วบันทึกเหตุผลของทางเลือกที่เหมาะกับขนาดงาน</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/03-software-architecture">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/03-software-architecture/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/03-software-architecture/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/03-software-architecture/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-04">
+<h2>04 · Database Design</h2><p>ระบุเอนทิตีและความสัมพันธ์ วาง ERD, schema, คีย์, constraints, ดัชนี และขอบเขต transaction</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 04-database-design หากเพิ่มระบบจัดการผลงานในอนาคต ช่วยออกแบบข้อมูลโครงการและหมวดหมู่ พร้อมคีย์และเงื่อนไขข้อมูลซ้ำ</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/04-database-design">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/04-database-design/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/04-database-design/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/04-database-design/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-05">
+<h2>05 · API Design</h2><p>กำหนดทรัพยากร HTTP, request/response, validation, รูปแบบข้อผิดพลาด และแนวทางจัดการเวอร์ชันของ API</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 05-api-design หากมีระบบจัดการผลงาน ช่วยร่างสัญญา API สำหรับแสดงรายการและดูรายละเอียด พร้อมสถานะข้อผิดพลาด</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/05-api-design">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/05-api-design/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/05-api-design/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/05-api-design/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-06">
+<h2>06 · Code Quality</h2><p>รีวิวโค้ดจากความถูกต้อง ความอ่านง่าย ความซ้ำซ้อน การแยกความรับผิดชอบ และความเสี่ยงต่อการดูแลระยะยาว</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 06-code-quality รีวิว HTML และ CSS ของโปรไฟล์กับหน้าคู่มือ ชี้จุดที่แก้แล้วลดความซ้ำและรักษาหน้าตาเดิม</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/06-code-quality">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/06-code-quality/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/06-code-quality/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/06-code-quality/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-07">
+<h2>07 · Testing &amp; QA</h2><p>โยงเกณฑ์ยอมรับกับกรณีทดสอบ เลือก unit, integration, API, end-to-end หรือ regression ตามความเสี่ยง และกำหนดเกณฑ์ผ่านก่อนปล่อย</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 07-testing-qa ตรวจเมนูคู่มือ สารบัญ ลิงก์กลับ และเลย์เอาต์จอเล็ก สรุปสิ่งที่ทดสอบจริงกับสิ่งที่ยังต้องตรวจ</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/07-testing-qa">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/07-testing-qa/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/07-testing-qa/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/07-testing-qa/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-08">
+<h2>08 · Debugging &amp; Refactoring</h2><p>เก็บหลักฐาน อธิบายอาการ ตั้งสมมติฐาน หาสาเหตุ แก้ในจุดที่เล็กที่สุด และตรวจพฤติกรรมเดิมหลังปรับโค้ด</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 08-debugging-refactoring ถ้า /guide/ เปิดไม่ได้ ให้ไล่ตรวจพาธและไฟล์บนสาขาที่เผยแพร่ อธิบายสาเหตุจากหลักฐานแล้วตรวจซ้ำหลังแก้</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/08-debugging-refactoring">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/08-debugging-refactoring/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/08-debugging-refactoring/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/08-debugging-refactoring/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-09">
+<h2>09 · OWASP Security</h2><p>ตรวจการยืนยันตัวตน สิทธิ์เข้าถึง การตรวจข้อมูล การจัดการความลับ ไลบรารี และการตั้งค่าก่อนเผยแพร่ตามขอบเขตระบบ</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 09-owasp-security รีวิวเชิงป้องกันว่าไฟล์สาธารณะมีความลับหรือข้อมูลส่วนตัวที่ไม่ได้ตั้งใจเผยแพร่หรือไม่ พร้อมแนวทางแก้</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/09-owasp-security">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/09-owasp-security/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/09-owasp-security/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/09-owasp-security/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="skill-10">
+<h2>10 · DevOps &amp; CI/CD</h2><p>วางขั้นตอน build, test และ deploy รวมถึงการตั้งค่าสภาพแวดล้อม คอนเทนเนอร์เมื่อจำเป็น การเฝ้าดูสถานะ และวิธี rollback</p>
+<h3>พรอมต์สำหรับโปรเจกต์</h3><pre><code>ใช้ 10-devops-cicd วางวิธีเผยแพร่จาก main บน GitHub Pages ตรวจผลใน Actions และระบุวิธีย้อน commit ถ้าหน้าเสียหลังอัปเดต</code></pre>
+<div class="links"><a href="https://github.com/seree999-dot/software-engineering-skills/tree/main/10-devops-cicd">GitHub</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/10-devops-cicd/SKILL.md">SKILL.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/10-devops-cicd/PROMPTS-TH.md">PROMPTS-TH.md</a><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/raw/software-engineering-skills/10-devops-cicd/CHECKLIST.md">CHECKLIST.md</a></div>
+</section>
+<section class="panel" id="team"><h2>การใช้กับนักศึกษาและทีม</h2>
+<h3>ก่อนเขียนโค้ด</h3><p>ให้ทีมทบทวนขอบเขตจาก 01 ตกลงโครงสร้างจาก 02–03 แล้วออกแบบข้อมูลและสัญญา API ด้วย 04–05 เฉพาะส่วนที่ระบบต้องใช้</p>
+<h3>ระหว่างพัฒนาและก่อนเผยแพร่</h3><p>ใช้ 06–07 ตรวจงาน ใช้ 08 เมื่อพบปัญหา ตรวจความปลอดภัยด้วย 09 และให้ 10 กำหนดเกณฑ์ผ่านกับแผนย้อนกลับ เก็บหลักฐานผลตรวจไว้ให้เพื่อนร่วมทีมทวนได้</p>
+<p>สำหรับเว็บของอัง ลองเปิด <code>index.html</code> ในเครื่อง ทดสอบเมนูคู่มือและหน้าจอมือถือ จากนั้นค่อยอัปโหลดไฟล์ที่เกี่ยวข้องลง <code>main</code> ตรวจผลใน Actions แล้วเปิด <code>arfanmareh.github.io/guide/</code></p></section>
+<section class="panel" id="files"><h2>โครงสร้างไฟล์ของแต่ละสกิล</h2>
+<ul><li><code>SKILL.md</code> อธิบายขอบเขต วิธีทำงาน และผลลัพธ์ที่คาดหวัง</li><li><code>PROMPTS-TH.md</code> รวมพรอมต์ภาษาไทยสำหรับเริ่มใช้</li><li><code>CHECKLIST.md</code> ใช้ตรวจงานก่อนส่งต่อ</li></ul>
+<p>ทั้ง 10 สกิลใช้โครงสร้างเดียวกัน ชุดนี้เป็นสกิลที่ผู้จัดทำสร้างขึ้นสำหรับงานวิศวกรรมซอฟต์แวร์ ส่วนสกิลความปลอดภัยอ้างอิงหัวข้อของ OWASP</p>
+<div class="links"><a href="https://aihub.skru.ac.th/it3/software-engineering-skills-web-deploy/index.html">หน้า AI Hub ต้นฉบับ</a><a href="https://aihub.skru.ac.th/it3/skills.html#group-1">รายการสกิลของ AI Hub</a></div></section>
+</article></div></main>
+<footer><div class="wrap"><a href="../index.html">กลับหน้าโปรไฟล์</a></div></footer>
+</body>
+</html>
