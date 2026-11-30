@@ -1,4 +1,4 @@
-const CACHE = "arfan-portfolio-v3";
+const CACHE = "arfan-portfolio-v9";
 const scope = new URL(self.registration.scope);
 const paths = ["./", "index.html", "guide/", "guide/index.html", "style.css", "manifest.webmanifest",
   "pwa.js", "images/profile.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable.png", "icons/apple-touch-icon.png"];

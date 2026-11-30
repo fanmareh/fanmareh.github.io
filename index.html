@@ -10,16 +10,20 @@
   <link rel='manifest' href='manifest.webmanifest'>
   <link rel='apple-touch-icon' href='icons/apple-touch-icon.png'>
   <script defer src='pwa.js'></script>
+
 </head>
-<body id="top">
+<body id="top" class="portfolio-page">
   <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
-  <header class="site-header">
+  <header class="site-header"><span class="reading-progress" aria-hidden="true"></span>
     <div class="wrap bar">
       <a class="brand" href="#top"><span class="mark" aria-hidden="true">อ</span> อัรฟาน มะเระ</a>
       <nav aria-label="เมนูหลัก">
         <a href="#about">การศึกษา</a>
         <a href="#contact">ติดต่อ</a>
         <a href="guide/index.html" id="guide-link">คู่มือ</a>
+        <a href="/office/" id="office-link" hidden>ออฟฟิศ 3D</a>
+      <button type="button" class="button theme-toggle" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true">☾</span> โหมดสว่าง</button>
+<button type="button" id="language-toggle" class="button theme-toggle" aria-label="Switch to English" hidden>EN</button>
       </nav>
     </div>
   </header>
@@ -38,20 +42,80 @@
     </section>
     <div class="details">
       <section class="panel" id="about">
-        <h2>การศึกษา</h2>
+        <h2><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5"/></svg></span>การศึกษา</h2>
         <p>มหาวิทยาลัยราชภัฏยะลา</p>
         <p>หลักสูตรวิทยาศาสตรบัณฑิต สาขาเทคโนโลยีสารสนเทศ<br>คณะวิทยาศาสตร์เทคโนโลยีและการเกษตร</p>
       </section>
       <section class="panel contact" id="contact">
-        <h2>ติดต่อ</h2>
-        <p><a href="mailto:arfanmareh210@gmail.com">arfanmareh210@gmail.com</a></p>
+        <h2><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>ติดต่อ</h2>
+        <p><span class="email-label">อีเมล</span> <a href="mailto:arfanmareh210@gmail.com">arfanmareh210@gmail.com</a></p>
+        <p>โทร <a href="tel:+66806483629">080-648-3629</a></p>
+        <ul class="social-links" aria-label="โซเชียลมีเดีย">
+          <li><a class="button" href="https://www.facebook.com/share/19zP5ph3cs/?mibextid=wwXIfr">Facebook <span class="button-icon" aria-hidden="true">↗</span></a></li>
+          <li><a class="button" href="https://www.instagram.com/qrfxnn._?gwpx=MTE1anBpeHo2ajA0aQ%3D%3D&amp;utm_source=qr">Instagram <span class="button-icon" aria-hidden="true">↗</span></a></li>
+          <li><a class="button" href="https://line.me/ti/p/mcvR_1g7Yw">LINE <span class="button-icon" aria-hidden="true">↗</span></a></li>
+        </ul>
       </section>
     </div>
+      <section id="local-projects" hidden style="margin-top: 1rem">
+      <h2><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span>ผลงาน</h2>
+      <p id="project-status" role="status"></p>
+      <div id="project-list" class="details"></div>
+      <p><a href="/admin/">จัดการผลงานในเครื่อง</a></p>
+    </section>
   </main>
   <footer><div class="wrap"><a href="#top">กลับขึ้นด้านบน ↑</a></div></footer>
   <script>
+    const languageButton = document.querySelector("#language-toggle");
+    const english = {"ข้ามไปยังเนื้อหา":"Skip to content","อัรฟาน มะเระ":"Arfan Mareh","การศึกษา":"Education","ติดต่อ":"Contact","คู่มือ":"Guide","ออฟฟิศ 3D":"3D Office","โหมดสว่าง":"Light mode","สวัสดีครับ เรียกผมว่าอังได้ครับ":"Hi, you can call me Ang.","ผมเป็นนักศึกษาเทคโนโลยีสารสนเทศ สนใจงานพัฒนาระบบ และอยากเป็นนักพัฒนาระบบในอนาคตครับ":"I’m an Information Technology student interested in building software systems. I hope to become a software developer.","ดูข้อมูลการศึกษา":"See my education","มหาวิทยาลัยราชภัฏยะลา":"Yala Rajabhat University","หลักสูตรวิทยาศาสตรบัณฑิต สาขาเทคโนโลยีสารสนเทศ":"Bachelor of Science in Information Technology","คณะวิทยาศาสตร์เทคโนโลยีและการเกษตร":"Faculty of Science, Technology and Agriculture","โทร":"Phone","อีเมล":"Email","ผลงาน":"Projects","จัดการผลงานในเครื่อง":"Manage projects locally","กลับขึ้นด้านบน ↑":"Back to top ↑"};
+    const labels = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return !node.parentElement.closest("script, style, [aria-hidden]") &&
+          Object.hasOwn(english, node.data.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    while (walker.nextNode()) labels.set(walker.currentNode, walker.currentNode.data);
+    const translatedAttributes = [
+      [document.querySelector("nav"), "aria-label", "Main navigation"],
+      [document.querySelector(".social-links"), "aria-label", "Social media"],
+      [document.querySelector(".profile-art img"), "alt", "Arfan Mareh"]
+    ].map(([element, name, value]) => [element, name, element.getAttribute(name), value]);
+    const thaiTitle = document.title;
+
+    function setLanguage(language) {
+      const useEnglish = language === "en";
+      document.documentElement.lang = language;
+      document.title = useEnglish ? "Arfan Mareh | Portfolio" : thaiTitle;
+      for (const [node, original] of labels) {
+        node.data = useEnglish ? original.replace(original.trim(), english[original.trim()]) : original;
+      }
+      for (const [element, name, thai, translation] of translatedAttributes) {
+        element.setAttribute(name, useEnglish ? translation : thai);
+      }
+      languageButton.textContent = useEnglish ? "TH" : "EN";
+      languageButton.setAttribute("aria-label", useEnglish ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English");
+      document.dispatchEvent(new Event("portfolio-language-change"));
+    }
+
+    let language = "th";
+    try { if (localStorage.getItem("portfolio-language") === "en") language = "en"; } catch {}
+    setLanguage(language);
+    languageButton.hidden = false;
+    languageButton.addEventListener("click", () => {
+      language = language === "th" ? "en" : "th";
+      setLanguage(language);
+      try { localStorage.setItem("portfolio-language", language); } catch {}
+    });
+
     if (location.protocol === "https:" || location.protocol === "http:") {
       document.getElementById("guide-link").href = "./guide/";
+      if (location.protocol === "http:" && location.hostname === "127.0.0.1") {
+        document.getElementById("office-link").hidden = false;
+        const script = document.createElement("script");
+        script.src = "./projects.js";
+        document.head.append(script);
+      }
     }
   </script>
 </body>

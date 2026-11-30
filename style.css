@@ -66,3 +66,116 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center 62%;
     }
+
+:root {
+  --page-bg: #10121a;
+  --panel-bg: #191c29;
+  --control-bg: #222334;
+  --control-hover: #313047;
+  --control-line: #57536a;
+  --text: #f5f4fb;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f7f5ff;
+  --panel-bg: #fff;
+  --control-bg: #ede8fb;
+  --control-hover: #e2d9fa;
+  --control-line: #9b8db5;
+  --text: #211b34;
+  --muted: #584f6a;
+  --accent: #513795;
+  --line: #d5cce6;
+}
+:root { background: var(--page-bg); color: var(--text); }
+.panel { background: var(--panel-bg); }
+.skip, .button { background: var(--control-bg); }
+.button { color: var(--text); border-color: var(--control-line); }
+.button:hover { background: var(--control-hover); }
+.button.primary { color: #211737; background: linear-gradient(125deg, #ddd5ff, #b5a7f6); border-color: #d4c9ff; }
+.button.primary:hover { background: #e6dfff; }
+.theme-toggle { min-height: 2.75rem; padding: .35rem .75rem; cursor: pointer; font: inherit; }
+.theme-toggle [aria-hidden] { display: inline-block; width: 1.15em; font-size: 1.15em; line-height: 1; }
+.theme-toggle[hidden] { display: none; }
+.admin-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+
+.social-links { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+.social-links .button { padding-inline: .75rem; color: var(--text); text-decoration: none; }
+
+
+/* Portfolio styling inspired by the visual hierarchy of the UIAble reference. */
+.portfolio-page .site-header {
+  background: color-mix(in srgb, var(--panel-bg) 72%, var(--page-bg));
+}
+.portfolio-page .hero {
+  position: relative;
+  isolation: isolate;
+  gap: clamp(1.75rem, 6vw, 5rem);
+}
+.portfolio-page .hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6% 0 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at 66% 42%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 64%);
+}
+.portfolio-page .hero h1 { line-height: 1.2; }
+.portfolio-page .intro { max-width: 40ch; }
+.portfolio-page .profile-art {
+  border-color: var(--control-line);
+  box-shadow: 0 20px 48px -32px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.portfolio-page .panel {
+  border-top-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.portfolio-page .details > .panel h2 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.portfolio-page .details > .panel h2::before {
+  content: "";
+  width: .22rem;
+  height: .95em;
+  border-radius: 1rem;
+  background: var(--accent);
+}
+.portfolio-page .hero .button,
+.portfolio-page .social-links .button {
+  border-radius: 2rem;
+}
+.portfolio-page .hero .button.primary {
+  box-shadow: 0 5px 16px -8px var(--accent);
+}
+.portfolio-page .button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.portfolio-page .contact .social-links .button:hover {
+  color: var(--accent);
+}
+@media (max-width: 42rem) {
+  .portfolio-page .bar { gap: .45rem 1rem; }
+  .portfolio-page .bar nav { gap: .2rem .8rem; }
+  .portfolio-page .hero { padding-block: 2.75rem; }
+}
+
+.portfolio-page .site-header { position: sticky; top: 0; z-index: 3; backdrop-filter: blur(14px); }
+.portfolio-page section[id], .portfolio-page main[id] { scroll-margin-top: 8rem; }
+.portfolio-page .reading-progress { display: none; }
+.portfolio-page .details > .panel h2::before { display: none; }
+.portfolio-page h2:has(.section-icon) { display: flex; align-items: center; gap: .65rem; }
+.section-icon { display: inline-grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: .65rem; color: var(--accent); background: var(--control-bg); }
+.section-icon svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.portfolio-page #project-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.portfolio-page #project-list h3 { margin: 0 0 .45rem; }
+.portfolio-page #project-list a { display: inline-block; margin-top: .8rem; color: var(--accent); text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-page .hero { animation: portfolio-enter .38s ease-out both; }
+  @keyframes portfolio-enter { from { opacity: .5; transform: translateY(.6rem); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: scroll()) {
+    .portfolio-page .reading-progress { display: block; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; animation: portfolio-progress linear both; animation-timeline: scroll(root block); }
+    @keyframes portfolio-progress { to { transform: scaleX(1); } }
+  }
+}
