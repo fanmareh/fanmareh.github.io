@@ -28,6 +28,7 @@ if (typeof document !== "undefined") {
   let trialDeadline = null;
   let nextBurst = 0;
   let burstsRemaining = 0;
+  let trialStyle = "classic";
 
   function resize() {
     const scale = Math.min(devicePixelRatio || 1, 2);
@@ -43,7 +44,7 @@ if (typeof document !== "undefined") {
     for (const dot of particles) {
       dot.x += dot.vx * step;
       dot.y += dot.vy * step;
-      dot.vy += 0.045 * step;
+      dot.vy += dot.gravity * step;
       dot.life -= step;
       context.globalAlpha = Math.max(0, dot.life / dot.duration);
       context.fillStyle = dot.color;
@@ -57,20 +58,37 @@ if (typeof document !== "undefined") {
     if (!animation) previousFrame = 0;
   }
 
-  function fireworks(fullScreen = false) {
+  function fireworks(fullScreen = false, style = "classic") {
     if (!context || motion.matches) return;
-    const locations = fullScreen
+    const heart = style === "heart";
+    const locations = heart
+      ? fullScreen ? [[.25, .24], [.75, .24], [.25, .72], [.75, .72]] : [[.27, .25], [.73, .25]]
+      : fullScreen
       ? Array.from({ length: 6 }, (_, index) => [(index % 3 + .3 + Math.random() * .4) / 3,
         (Math.floor(index / 3) + .3 + Math.random() * .4) / 2])
       : [[.17, .25], [.82, .21], [.68, .52], [.32, .43]];
+    const heartColors = ["#ff87bd", "#ffc2db", "#fff2f8"];
+    const heartScale = Math.min(innerWidth, innerHeight, 900) / 3600;
     for (const [left, top] of locations) {
       const color = colors[Math.floor(Math.random() * colors.length)];
-      for (let index = 0; index < 55; index++) {
-        const angle = index / 55 * Math.PI * 2;
+      const particleCount = heart ? 90 : 55;
+      for (let index = 0; index < particleCount; index++) {
+        const angle = index / particleCount * Math.PI * 2;
         const velocity = 1 + Math.random() * 4;
-        const duration = 35 + Math.random() * 55;
-        particles.push({ x: innerWidth * left, y: innerHeight * top, vx: Math.cos(angle) * velocity,
-          vy: Math.sin(angle) * velocity, size: 1 + Math.random() * 2, color, life: duration, duration });
+        const duration = heart ? 55 + Math.random() * 20 : 35 + Math.random() * 55;
+        const heartX = 16 * Math.sin(angle) ** 3;
+        const heartY = 13 * Math.cos(angle) - 5 * Math.cos(2 * angle)
+          - 2 * Math.cos(3 * angle) - Math.cos(4 * angle);
+        particles.push({
+          x: innerWidth * left,
+          y: innerHeight * top,
+          vx: heart ? heartX * heartScale : Math.cos(angle) * velocity,
+          vy: heart ? -heartY * heartScale : Math.sin(angle) * velocity,
+          gravity: heart ? .012 : .045,
+          size: 1 + Math.random() * 2,
+          color: heart ? heartColors[index % heartColors.length] : color,
+          life: duration, duration
+        });
       }
     }
     if (!animation) animation = requestAnimationFrame(draw);
@@ -88,7 +106,7 @@ if (typeof document !== "undefined") {
       nextBurst = now;
     }
     if (burstsRemaining > 0 && now >= nextBurst) {
-      fireworks(true);
+      fireworks(true, trialStyle);
       burstsRemaining--;
       nextBurst = now + 650;
     }
@@ -122,9 +140,10 @@ if (typeof document !== "undefined") {
   });
   document.querySelector("#preview").addEventListener("click", () => {
     message.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
-    fireworks();
+    fireworks(false, document.querySelector('input[name="firework"]:checked').value);
   });
   document.querySelector("#trial-start").addEventListener("click", () => {
+    trialStyle = document.querySelector('input[name="firework"]:checked').value;
     trialTitle.textContent = "ทดลองนับถอยหลัง";
     trialNumber.textContent = "10";
     trialMessage.textContent = "";
