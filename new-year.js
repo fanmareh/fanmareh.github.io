@@ -29,6 +29,12 @@ if (typeof document !== "undefined") {
   let nextBurst = 0;
   let burstsRemaining = 0;
   let trialStyle = "classic";
+  const yearDigits = [
+    ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+    ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+    ["11111", "00001", "00010", "00100", "01000", "01000", "01000"]
+  ];
 
   function resize() {
     const scale = Math.min(devicePixelRatio || 1, 2);
@@ -42,11 +48,19 @@ if (typeof document !== "undefined") {
     previousFrame = now;
     context.clearRect(0, 0, innerWidth, innerHeight);
     for (const dot of particles) {
-      dot.x += dot.vx * step;
-      dot.y += dot.vy * step;
-      dot.vy += dot.gravity * step;
       dot.life -= step;
-      context.globalAlpha = Math.max(0, dot.life / dot.duration);
+      if (dot.target) {
+        const progress = Math.min(1, (dot.duration - dot.life) / 32);
+        const spread = 1 - (1 - progress) ** 3;
+        const spacing = Math.min(innerWidth * .037, innerHeight * .085, 34);
+        dot.x = innerWidth / 2 + dot.target.x * spacing * spread;
+        dot.y = innerHeight / 2 + dot.target.y * spacing * spread;
+      } else {
+        dot.x += dot.vx * step;
+        dot.y += dot.vy * step;
+        dot.vy += dot.gravity * step;
+      }
+      context.globalAlpha = Math.max(0, Math.min(1, dot.life / (dot.target ? 33 : dot.duration)));
       context.fillStyle = dot.color;
       context.beginPath();
       context.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
@@ -60,6 +74,26 @@ if (typeof document !== "undefined") {
 
   function fireworks(fullScreen = false, style = "classic") {
     if (!context || motion.matches) return;
+    if (style === "year") {
+      for (const [digit, rows] of yearDigits.entries()) {
+        for (const [row, columns] of rows.entries()) {
+          for (const [column, lit] of Array.from(columns).entries()) {
+            if (lit !== "1") continue;
+            for (let spark = 0; spark < 9; spark++) {
+              particles.push({
+                target: { x: digit * 6 + column - 11 + (Math.random() - .5) * .82,
+                  y: row - 3 + (Math.random() - .5) * .82 },
+                size: .8 + Math.random() * 2,
+                color: colors[(digit + spark) % colors.length],
+                life: 180, duration: 180
+              });
+            }
+          }
+        }
+      }
+      if (!animation) animation = requestAnimationFrame(draw);
+      return;
+    }
     const heart = style === "heart";
     const locations = heart
       ? fullScreen ? [[.25, .24], [.75, .24], [.25, .72], [.75, .72]] : [[.27, .25], [.73, .25]]
@@ -101,8 +135,11 @@ if (typeof document !== "undefined") {
       if (seconds > 0) return;
       trialDeadline = null;
       trialTitle.textContent = "สวัสดีปีใหม่!";
-      trialMessage.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
-      burstsRemaining = 5;
+      trial.classList.toggle("trial-year", trialStyle === "year");
+      trialMessage.textContent = trialStyle === "year"
+        ? "2027 · ขอให้ปีใหม่นี้มีความสุขครับ!"
+        : "ขอให้ปีใหม่นี้มีความสุขครับ!";
+      burstsRemaining = trialStyle === "year" ? 1 : 5;
       nextBurst = now;
     }
     if (burstsRemaining > 0 && now >= nextBurst) {
@@ -144,6 +181,7 @@ if (typeof document !== "undefined") {
   });
   document.querySelector("#trial-start").addEventListener("click", () => {
     trialStyle = document.querySelector('input[name="firework"]:checked').value;
+    trial.classList.remove("trial-year");
     trialTitle.textContent = "ทดลองนับถอยหลัง";
     trialNumber.textContent = "10";
     trialMessage.textContent = "";
