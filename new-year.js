@@ -1,0 +1,101 @@
+const bangkok = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Bangkok", year: "numeric", month: "numeric", day: "numeric"
+});
+
+export function countdownAt(now) {
+  const parts = Object.fromEntries(bangkok.formatToParts(now).map(({ type, value }) => [type, Number(value)]));
+  const celebrating = parts.month === 1 && parts.day === 1;
+  const year = parts.year + Number(!celebrating);
+  const midnight = Date.UTC(year, 0, 1) - 7 * 60 * 60 * 1000;
+  return { year, celebrating, secondsLeft: Math.max(0, Math.ceil((midnight - now) / 1000)) };
+}
+
+if (typeof document !== "undefined") {
+  const canvas = document.querySelector("canvas");
+  const context = canvas.getContext("2d");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const message = document.querySelector(".message");
+  const colors = ["#ffcd8a", "#f386c2", "#a29bff", "#9ee7ff", "#fff0d9"];
+  let particles = [];
+  let animation = 0;
+  let previousFrame = 0;
+  let celebratingYear;
+
+  function resize() {
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * scale);
+    canvas.height = Math.round(innerHeight * scale);
+    context?.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+
+  function draw(now) {
+    const step = previousFrame ? Math.min((now - previousFrame) / 16.67, 3) : 1;
+    previousFrame = now;
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    for (const dot of particles) {
+      dot.x += dot.vx * step;
+      dot.y += dot.vy * step;
+      dot.vy += 0.045 * step;
+      dot.life -= step;
+      context.globalAlpha = Math.max(0, dot.life / dot.duration);
+      context.fillStyle = dot.color;
+      context.beginPath();
+      context.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.globalAlpha = 1;
+    particles = particles.filter(dot => dot.life > 0);
+    animation = particles.length ? requestAnimationFrame(draw) : 0;
+    if (!animation) previousFrame = 0;
+  }
+
+  function fireworks() {
+    if (!context || motion.matches) return;
+    particles = [];
+    for (const [left, top] of [[.17, .25], [.82, .21], [.68, .52], [.32, .43]]) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let index = 0; index < 55; index++) {
+        const angle = index / 55 * Math.PI * 2;
+        const velocity = 1 + Math.random() * 4;
+        const duration = 35 + Math.random() * 55;
+        particles.push({ x: innerWidth * left, y: innerHeight * top, vx: Math.cos(angle) * velocity,
+          vy: Math.sin(angle) * velocity, size: 1 + Math.random() * 2, color, life: duration, duration });
+      }
+    }
+    if (!animation) animation = requestAnimationFrame(draw);
+  }
+
+  function update() {
+    const { year, celebrating, secondsLeft } = countdownAt(Date.now());
+    document.querySelector("#year").textContent = year;
+    document.querySelector("#heading").textContent = celebrating ? "สวัสดีปีใหม่" : "เคานต์ดาวน์ปีใหม่";
+    document.querySelector(".zone").hidden = celebrating;
+    document.querySelector(".clock").hidden = celebrating;
+    const values = { days: Math.floor(secondsLeft / 86400), hours: Math.floor(secondsLeft / 3600) % 24,
+      minutes: Math.floor(secondsLeft / 60) % 60, seconds: secondsLeft % 60 };
+    for (const [unit, value] of Object.entries(values)) {
+      document.getElementById(unit).textContent = String(value).padStart(2, "0");
+    }
+    if (celebrating && celebratingYear !== year) {
+      celebratingYear = year;
+      message.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
+      fireworks();
+    }
+  }
+
+  addEventListener("resize", resize);
+  motion.addEventListener("change", () => {
+    if (!motion.matches || !animation) return;
+    cancelAnimationFrame(animation);
+    animation = previousFrame = 0;
+    particles = [];
+    context.clearRect(0, 0, innerWidth, innerHeight);
+  });
+  document.querySelector("#preview").addEventListener("click", () => {
+    message.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
+    fireworks();
+  });
+  resize();
+  update();
+  setInterval(update, 250);
+}

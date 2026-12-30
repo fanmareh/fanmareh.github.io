@@ -35,6 +35,7 @@
         <p class="intro">ผมเป็นนักศึกษาเทคโนโลยีสารสนเทศ สนใจงานพัฒนาระบบ และอยากเป็นนักพัฒนาระบบในอนาคตครับ</p>
         <div class="actions">
           <a class="button primary" href="#about">ดูข้อมูลการศึกษา <span class="button-icon" aria-hidden="true">↓</span></a>
+          <a class="button" href="new-year.html"><span>เคานต์ดาวน์ปีใหม่</span></a>
           <a class="button" href="https://github.com/fanmareh">GitHub <span class="button-icon" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -68,6 +69,7 @@
   <script>
     const languageButton = document.querySelector("#language-toggle");
     const english = {"ข้ามไปยังเนื้อหา":"Skip to content","อัรฟาน มะเระ":"Arfan Mareh","การศึกษา":"Education","ติดต่อ":"Contact","คู่มือ":"Guide","ออฟฟิศ 3D":"3D Office","โหมดสว่าง":"Light mode","สวัสดีครับ เรียกผมว่าอังได้ครับ":"Hi, you can call me Ang.","ผมเป็นนักศึกษาเทคโนโลยีสารสนเทศ สนใจงานพัฒนาระบบ และอยากเป็นนักพัฒนาระบบในอนาคตครับ":"I’m an Information Technology student interested in building software systems. I hope to become a software developer.","ดูข้อมูลการศึกษา":"See my education","มหาวิทยาลัยราชภัฏยะลา":"Yala Rajabhat University","หลักสูตรวิทยาศาสตรบัณฑิต สาขาเทคโนโลยีสารสนเทศ":"Bachelor of Science in Information Technology","คณะวิทยาศาสตร์เทคโนโลยีและการเกษตร":"Faculty of Science, Technology and Agriculture","โทร":"Phone","อีเมล":"Email","ผลงาน":"Projects","จัดการผลงานในเครื่อง":"Manage projects locally","กลับขึ้นด้านบน ↑":"Back to top ↑"};
+    english["เคานต์ดาวน์ปีใหม่"] = "New Year countdown";
     const labels = new Map();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {

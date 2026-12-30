@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e27">
+  <title>เคานต์ดาวน์ปีใหม่ | อัรฟาน มะเระ</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      min-height: 100svh;
+      color: #fff7fa;
+      background: radial-gradient(ellipse at 75% 110%, #5d2853, transparent 62%),
+        radial-gradient(ellipse at 0 0, #383064, transparent 56%), #110e27;
+    }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .celebration { position: relative; width: min(58rem, calc(100% - 2rem)); margin: auto; padding: 1.4rem 0 3rem; }
+    .back { color: #f0daf4; text-underline-offset: .3em; }
+    .countdown-panel {
+      text-align: center;
+      margin-top: clamp(2rem, 10vh, 7rem);
+      padding: clamp(1rem, 6vw, 4rem);
+      border: 1px solid #f4d7ff59;
+      border-radius: 2rem;
+      background: linear-gradient(145deg, #eed9ff24, #ffe5fa0c);
+      box-shadow: 0 24px 90px #0805187a, inset 0 1px #fff3;
+    }
+    .countdown-panel h1 { font-size: clamp(2.1rem, 7vw, 5rem); line-height: 1.15; margin: 0; }
+    .year { display: block; font-size: clamp(3rem, 13vw, 8rem); color: #ffd3a5; }
+    .zone { color: #ead8f0; margin-top: .7rem; }
+    .clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 1.7rem 0; }
+    .clock[hidden] { display: none; }
+    .clock div { padding: .8rem .2rem; background: #17112d91; border: 1px solid #e8bcfb51; border-radius: .9rem; }
+    .clock dt { color: #ecd8f2; font-size: .85rem; }
+    .clock dd { margin: 0; color: #fff0f5; font-size: clamp(1.25rem, 5vw, 3rem); font-variant-numeric: tabular-nums; font-weight: 750; }
+    .countdown-panel .button { background: #ffd6b4; color: #301b39; border-color: #ffe9d1; }
+    .countdown-panel .button:hover { background: #fff0de; }
+    .celebration :focus-visible { outline: 3px solid #ffe7b7; outline-offset: 4px; }
+    .message { min-height: 1.6em; margin-top: .65rem; }
+    @media (max-width: 24rem) { .clock { gap: .28rem; } }
+  </style>
+  <script src="new-year.js" type="module"></script>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <main class="celebration">
+    <a class="back" href="./">← กลับหน้า Portfolio</a>
+    <section class="countdown-panel" aria-labelledby="title">
+      <h1 id="title"><span id="heading">เคานต์ดาวน์ปีใหม่</span> <span id="year" class="year"></span></h1>
+      <p class="zone">นับถอยหลังถึงเที่ยงคืนตามเวลาประเทศไทย</p>
+      <dl class="clock" aria-label="เวลาที่เหลือ">
+        <div><dt>วัน</dt><dd id="days">–</dd></div>
+        <div><dt>ชั่วโมง</dt><dd id="hours">–</dd></div>
+        <div><dt>นาที</dt><dd id="minutes">–</dd></div>
+        <div><dt>วินาที</dt><dd id="seconds">–</dd></div>
+      </dl>
+      <button class="button" id="preview" type="button">ลองชมพลุ</button>
+      <p class="message" role="status"></p>
+      <noscript>เปิด JavaScript เพื่อดูตัวนับถอยหลังและพลุ</noscript>
+    </section>
+  </main>
+</body>
+</html>
