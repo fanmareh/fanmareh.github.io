@@ -26,9 +26,13 @@ if (typeof document !== "undefined") {
   let previousFrame = 0;
   let celebratingYear;
   let trialDeadline = null;
+  let showStarted = null;
   let nextBurst = 0;
-  let burstsRemaining = 0;
-  let trialStyle = "classic";
+  const show = [
+    { at: 0, style: "classic" }, { at: 650, style: "classic" },
+    { at: 1500, style: "heart" }, { at: 2200, style: "heart" },
+    { at: 3450, style: "year" }
+  ];
   const yearDigits = [
     ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
     ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
@@ -128,24 +132,26 @@ if (typeof document !== "undefined") {
     if (!animation) animation = requestAnimationFrame(draw);
   }
 
+  function startShow(now) {
+    trialDeadline = null;
+    trialTitle.textContent = "สวัสดีปีใหม่!";
+    trialMessage.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
+    trial.classList.add("trial-year");
+    showStarted = now;
+    nextBurst = 0;
+  }
+
   function updateTrial(now) {
     if (trialDeadline !== null) {
       const seconds = Math.max(0, Math.ceil((trialDeadline - now) / 1000));
       trialNumber.textContent = seconds;
       if (seconds > 0) return;
-      trialDeadline = null;
-      trialTitle.textContent = "สวัสดีปีใหม่!";
-      trial.classList.toggle("trial-year", trialStyle === "year");
-      trialMessage.textContent = trialStyle === "year"
-        ? "2027 · ขอให้ปีใหม่นี้มีความสุขครับ!"
-        : "ขอให้ปีใหม่นี้มีความสุขครับ!";
-      burstsRemaining = trialStyle === "year" ? 1 : 5;
-      nextBurst = now;
+      startShow(now);
     }
-    if (burstsRemaining > 0 && now >= nextBurst) {
-      fireworks(true, trialStyle);
-      burstsRemaining--;
-      nextBurst = now + 650;
+    const cue = show[nextBurst];
+    if (showStarted !== null && cue && now - showStarted >= cue.at) {
+      fireworks(true, cue.style);
+      nextBurst++;
     }
   }
 
@@ -163,7 +169,7 @@ if (typeof document !== "undefined") {
     if (celebrating && celebratingYear !== year) {
       celebratingYear = year;
       message.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
-      fireworks();
+      if (!trial.open) openTrial(false);
     }
   }
 
@@ -175,12 +181,7 @@ if (typeof document !== "undefined") {
     particles = [];
     context.clearRect(0, 0, innerWidth, innerHeight);
   });
-  document.querySelector("#preview").addEventListener("click", () => {
-    message.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
-    fireworks(false, document.querySelector('input[name="firework"]:checked').value);
-  });
-  document.querySelector("#trial-start").addEventListener("click", () => {
-    trialStyle = document.querySelector('input[name="firework"]:checked').value;
+  function openTrial(countdown) {
     trial.classList.remove("trial-year");
     trialTitle.textContent = "ทดลองนับถอยหลัง";
     trialNumber.textContent = "10";
@@ -188,12 +189,17 @@ if (typeof document !== "undefined") {
     particles = [];
     trial.insertBefore(canvas, trialContent);
     trial.showModal();
-    trialDeadline = performance.now() + 10000;
-  });
+    const now = performance.now();
+    if (countdown) trialDeadline = now + 10000;
+    else startShow(now);
+  }
+
+  document.querySelector("#preview").addEventListener("click", () => openTrial(false));
+  document.querySelector("#trial-start").addEventListener("click", () => openTrial(true));
   trial.querySelector(".trial-close").addEventListener("click", () => trial.close());
   trial.addEventListener("close", () => {
     trialDeadline = null;
-    burstsRemaining = 0;
+    showStarted = null;
     particles = [];
     document.body.prepend(canvas);
   });
