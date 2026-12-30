@@ -53,9 +53,13 @@
     .trial-year .trial-content { min-height: 60vh; display: grid; align-content: space-between; }
     .trial-year .trial-number { display: none; }
     .trial-close { position: absolute; z-index: 1; top: 1.25rem; right: 1.25rem; }
+    .show-progress {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+      width: min(16rem, 65vw); height: .45rem; accent-color: #ffd3a5;
+    }
     @media (max-width: 24rem) { .clock { gap: .28rem; } }
   </style>
-  <script src="new-year.js?v=5" type="module"></script>
+  <script src="new-year.js?v=6" type="module"></script>
 </head>
 <body>
   <canvas aria-hidden="true"></canvas>
@@ -72,7 +76,7 @@
       </dl>
       <div class="trial-actions">
         <button class="button" id="trial-start" type="button">ทดลองนับถอยหลัง 10 วินาที</button>
-        <button class="button" id="preview" type="button">ลองชมพลุ</button>
+        <button class="button" id="preview" type="button">ลองชมพลุ 1 นาที</button>
       </div>
       <p class="message" role="status"></p>
       <noscript>เปิด JavaScript เพื่อดูตัวนับถอยหลังและพลุ</noscript>
@@ -85,6 +89,7 @@
       <div class="trial-number" aria-hidden="true">10</div>
       <p class="trial-message" role="status"></p>
     </div>
+    <progress class="show-progress" aria-label="ความคืบหน้าโชว์พลุ" max="60" value="0" hidden></progress>
   </dialog>
 </body>
 </html>

@@ -20,6 +20,7 @@ if (typeof document !== "undefined") {
   const trialTitle = trial.querySelector("h2");
   const trialNumber = trial.querySelector(".trial-number");
   const trialMessage = trial.querySelector(".trial-message");
+  const showProgress = trial.querySelector("progress");
   const colors = ["#ffcd8a", "#f386c2", "#a29bff", "#9ee7ff", "#fff0d9"];
   let particles = [];
   let animation = 0;
@@ -27,11 +28,15 @@ if (typeof document !== "undefined") {
   let celebratingYear;
   let trialDeadline = null;
   let showStarted = null;
-  let nextBurst = 0;
-  const show = [
-    { at: 0, style: "classic" }, { at: 650, style: "classic" },
-    { at: 1500, style: "heart" }, { at: 2200, style: "heart" },
-    { at: 3450, style: "year" }
+  let lastCue = -1;
+  const showLength = 60000;
+  const finaleStart = 56500;
+  const cueInterval = 850;
+  const palettes = [
+    ["#ffc36d", "#fff1ba", "#ff826c"],
+    ["#7fe5ff", "#b8a5ff", "#6fafff"],
+    ["#ff87bd", "#ffc2db", "#fff2f8"],
+    ["#99ffcb", "#76e9f0", "#dbffa1"]
   ];
   const yearDigits = [
     ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
@@ -76,7 +81,7 @@ if (typeof document !== "undefined") {
     if (!animation) previousFrame = 0;
   }
 
-  function fireworks(fullScreen = false, style = "classic") {
+  function fireworks(style, palette) {
     if (!context || motion.matches) return;
     if (style === "year") {
       for (const [digit, rows] of yearDigits.entries()) {
@@ -89,7 +94,7 @@ if (typeof document !== "undefined") {
                   y: row - 3 + (Math.random() - .5) * .82 },
                 size: .8 + Math.random() * 2,
                 color: colors[(digit + spark) % colors.length],
-                life: 180, duration: 180
+                life: 245, duration: 245
               });
             }
           }
@@ -99,20 +104,22 @@ if (typeof document !== "undefined") {
       return;
     }
     const heart = style === "heart";
+    const fan = style === "fan";
     const locations = heart
-      ? fullScreen ? [[.25, .24], [.75, .24], [.25, .72], [.75, .72]] : [[.27, .25], [.73, .25]]
-      : fullScreen
-      ? Array.from({ length: 6 }, (_, index) => [(index % 3 + .3 + Math.random() * .4) / 3,
-        (Math.floor(index / 3) + .3 + Math.random() * .4) / 2])
-      : [[.17, .25], [.82, .21], [.68, .52], [.32, .43]];
-    const heartColors = ["#ff87bd", "#ffc2db", "#fff2f8"];
+      ? [[.24, .24], [.76, .24], [.24, .70], [.76, .70]]
+      : fan
+        ? [[.1, .9], [.3, .94], [.5, .96], [.7, .94], [.9, .9]]
+        : Array.from({ length: 8 }, (_, index) => [(index % 4 + .28 + Math.random() * .44) / 4,
+          (Math.floor(index / 4) + .26 + Math.random() * .48) / 2]);
     const heartScale = Math.min(innerWidth, innerHeight, 900) / 3600;
+    const scale = Math.max(.65, Math.min(1.2, innerWidth / 850));
     for (const [left, top] of locations) {
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      const particleCount = heart ? 90 : 55;
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const particleCount = heart ? 100 : 66;
       for (let index = 0; index < particleCount; index++) {
-        const angle = index / particleCount * Math.PI * 2;
-        const velocity = 1 + Math.random() * 4;
+        const angle = fan ? Math.PI * (1.12 + .76 * index / particleCount)
+          : index / particleCount * Math.PI * 2;
+        const velocity = (fan ? 3 + Math.random() * 8 : 1 + Math.random() * 5) * scale;
         const duration = heart ? 55 + Math.random() * 20 : 35 + Math.random() * 55;
         const heartX = 16 * Math.sin(angle) ** 3;
         const heartY = 13 * Math.cos(angle) - 5 * Math.cos(2 * angle)
@@ -124,7 +131,7 @@ if (typeof document !== "undefined") {
           vy: heart ? -heartY * heartScale : Math.sin(angle) * velocity,
           gravity: heart ? .012 : .045,
           size: 1 + Math.random() * 2,
-          color: heart ? heartColors[index % heartColors.length] : color,
+          color: heart || index % 4 === 0 ? palette[index % palette.length] : color,
           life: duration, duration
         });
       }
@@ -137,8 +144,10 @@ if (typeof document !== "undefined") {
     trialTitle.textContent = "สวัสดีปีใหม่!";
     trialMessage.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
     trial.classList.add("trial-year");
+    showProgress.hidden = false;
+    showProgress.value = 0;
     showStarted = now;
-    nextBurst = 0;
+    lastCue = -1;
   }
 
   function updateTrial(now) {
@@ -148,10 +157,22 @@ if (typeof document !== "undefined") {
       if (seconds > 0) return;
       startShow(now);
     }
-    const cue = show[nextBurst];
-    if (showStarted !== null && cue && now - showStarted >= cue.at) {
-      fireworks(true, cue.style);
-      nextBurst++;
+    if (showStarted === null) return;
+    const elapsed = now - showStarted;
+    showProgress.value = Math.min(showLength, elapsed) / 1000;
+    if (elapsed >= showLength) {
+      showStarted = null;
+      particles = [];
+      return;
+    }
+    const cue = Math.floor(Math.min(elapsed, finaleStart) / cueInterval);
+    if (elapsed >= finaleStart) {
+      if (lastCue !== Infinity) fireworks("year");
+      lastCue = Infinity;
+    } else if (cue !== lastCue) {
+      const styles = ["classic", "fan", "classic", "heart", "fan", "classic", "heart"];
+      fireworks(styles[cue % styles.length], palettes[Math.floor(cue / 2) % palettes.length]);
+      lastCue = cue;
     }
   }
 
@@ -186,6 +207,7 @@ if (typeof document !== "undefined") {
     trialTitle.textContent = "ทดลองนับถอยหลัง";
     trialNumber.textContent = "10";
     trialMessage.textContent = "";
+    showProgress.hidden = true;
     particles = [];
     trial.insertBefore(canvas, trialContent);
     trial.showModal();
