@@ -15,11 +15,19 @@ if (typeof document !== "undefined") {
   const context = canvas.getContext("2d");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const message = document.querySelector(".message");
+  const trial = document.querySelector(".trial");
+  const trialContent = trial.querySelector(".trial-content");
+  const trialTitle = trial.querySelector("h2");
+  const trialNumber = trial.querySelector(".trial-number");
+  const trialMessage = trial.querySelector(".trial-message");
   const colors = ["#ffcd8a", "#f386c2", "#a29bff", "#9ee7ff", "#fff0d9"];
   let particles = [];
   let animation = 0;
   let previousFrame = 0;
   let celebratingYear;
+  let trialDeadline = null;
+  let nextBurst = 0;
+  let burstsRemaining = 0;
 
   function resize() {
     const scale = Math.min(devicePixelRatio || 1, 2);
@@ -49,10 +57,13 @@ if (typeof document !== "undefined") {
     if (!animation) previousFrame = 0;
   }
 
-  function fireworks() {
+  function fireworks(fullScreen = false) {
     if (!context || motion.matches) return;
-    particles = [];
-    for (const [left, top] of [[.17, .25], [.82, .21], [.68, .52], [.32, .43]]) {
+    const locations = fullScreen
+      ? Array.from({ length: 6 }, (_, index) => [(index % 3 + .3 + Math.random() * .4) / 3,
+        (Math.floor(index / 3) + .3 + Math.random() * .4) / 2])
+      : [[.17, .25], [.82, .21], [.68, .52], [.32, .43]];
+    for (const [left, top] of locations) {
       const color = colors[Math.floor(Math.random() * colors.length)];
       for (let index = 0; index < 55; index++) {
         const angle = index / 55 * Math.PI * 2;
@@ -63,6 +74,24 @@ if (typeof document !== "undefined") {
       }
     }
     if (!animation) animation = requestAnimationFrame(draw);
+  }
+
+  function updateTrial(now) {
+    if (trialDeadline !== null) {
+      const seconds = Math.max(0, Math.ceil((trialDeadline - now) / 1000));
+      trialNumber.textContent = seconds;
+      if (seconds > 0) return;
+      trialDeadline = null;
+      trialTitle.textContent = "สวัสดีปีใหม่!";
+      trialMessage.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
+      burstsRemaining = 5;
+      nextBurst = now;
+    }
+    if (burstsRemaining > 0 && now >= nextBurst) {
+      fireworks(true);
+      burstsRemaining--;
+      nextBurst = now + 650;
+    }
   }
 
   function update() {
@@ -95,7 +124,26 @@ if (typeof document !== "undefined") {
     message.textContent = "ขอให้ปีใหม่นี้มีความสุขครับ!";
     fireworks();
   });
+  document.querySelector("#trial-start").addEventListener("click", () => {
+    trialTitle.textContent = "ทดลองนับถอยหลัง";
+    trialNumber.textContent = "10";
+    trialMessage.textContent = "";
+    particles = [];
+    trial.insertBefore(canvas, trialContent);
+    trial.showModal();
+    trialDeadline = performance.now() + 10000;
+  });
+  trial.querySelector(".trial-close").addEventListener("click", () => trial.close());
+  trial.addEventListener("close", () => {
+    trialDeadline = null;
+    burstsRemaining = 0;
+    particles = [];
+    document.body.prepend(canvas);
+  });
   resize();
   update();
-  setInterval(update, 250);
+  setInterval(() => {
+    update();
+    if (trial.open) updateTrial(performance.now());
+  }, 100);
 }
